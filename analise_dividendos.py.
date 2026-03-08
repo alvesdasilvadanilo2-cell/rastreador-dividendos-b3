@@ -1,0 +1,30 @@
+import yfinance as yf
+
+# 1. Sua Lista de Ações (Aproveitando a lógica de Arrays/Listas)
+carteira = ["BBSE3.SA", "MXRF11.SA", "BBDC4.SA", "PETR4.SA", "AURA33.SA"]
+
+print("--- RELATÓRIO DE DIVIDENDOS EM MASSA ---")
+print("-" * 40)
+
+# 2. O Loop (A repetição que você aprendeu no Grasshopper)
+for ticker in carteira:
+    try:
+        acao = yf.Ticker(ticker)
+        
+        # Pega o preço atual e dividendos do último ano
+        preco_atual = acao.history(period="1d")['Close'].iloc[0]
+        div_ano = acao.dividends.last('1y').sum()
+        
+        # Cálculo do Yield
+        dy = (div_ano / preco_atual) * 100
+        
+        # Lógica de Classificação
+        status = "⭐ BOM YIELD" if dy >= 6 else "⚪ BAIXO YIELD"
+        
+        print(f"{ticker:10} | Preço: R${preco_atual:6.2f} | DY: {dy:5.2f}% | {status}")
+        
+    except Exception:
+        print(f"Erro ao analisar {ticker}")
+
+print("-" * 40)
+print("Análise Concluída com Sucesso!")
